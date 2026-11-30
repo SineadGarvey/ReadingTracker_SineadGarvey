@@ -39,7 +39,8 @@
         <!-- Row 2: Scrollable list of search results -->
         <CollectionView Grid.Row="2"
                         ItemsSource="{Binding Books}"
-                        SelectionMode="Single" >
+                        SelectionMode="Single"
+                        SelectionChanged="BookCollection_SelectionChanged">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models: BookSearchResult">
                     <Grid Padding="10"

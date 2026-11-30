@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ReadingTracker_SineadGarvey.Models"
+             x:Class="ReadingTracker_SineadGarvey.BookDetailPage"
+             x:DataType="models:BookSearchResult"
+             Title="Book Details">
+
+    <ScrollView Padding="20">
+        <Grid x:Name="DetailGrid"
+              RowSpacing="16"
+              ColumnSpacing="20">
+
+            <Image x:Name="CoverImage"
+                   Source="{Binding CoverImageUrl}"
+                   HeightRequest="260"
+                   WidthRequest="180"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"/>
+
+            <VerticalStackLayout x:Name="InfoLayout"
+                                 Spacing="10"
+                                 VerticalOptions="Center">
+
+                <Label Text="{Binding Title}"
+                       FontSize="24"
+                       FontAttributes="Bold" />
+
+                <Label Text="{Binding AuthorDisplay}"
+                       FontSize="18"/>
+
+                <Label Text="{Binding YearDisplay}"
+                       FontSize="16"
+                       TextColor="Grey"/> 
+            </VerticalStackLayout>
+
+        </Grid>
+        
+    </ScrollView>
+</ContentPage>
