@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using ReadingTracker_SineadGarvey.ViewModel;
 
 namespace ReadingTracker_SineadGarvey
 {
@@ -11,8 +11,9 @@ namespace ReadingTracker_SineadGarvey
             InitializeComponent();
             // identifies our app to Open Library(required by API)
             Http.DefaultRequestHeaders.UserAgent.ParseAdd("ReadingTracker/1.0");
+         
         }
-
+         public static ReadingListViewModel ReadingList { get; } = new ReadingListViewModel();
         protected override Window CreateWindow(IActivationState? activationState)
         {
             return new Window(new AppShell());
