@@ -3,6 +3,9 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using ReadingTracker_SineadGarvey.Models;
 
+
+using System.Text.Json;
+
 namespace ReadingTracker_SineadGarvey.ViewModel
 {
     public class SearchViewModel :INotifyPropertyChanged
@@ -52,6 +55,59 @@ namespace ReadingTracker_SineadGarvey.ViewModel
                     _ErrorMessage = value;
                     OnPropertyChanged();
                 }
+            }
+        }
+
+        // fetches matching books from open library
+        public async Task SeachBookAsync(string query)
+        {
+
+            // person searching for the book 
+            if(string.IsNullOrWhiteSpace(query))
+            {
+                ErrorMessage = "Please enter a book title or author";
+                return;
+            }
+
+            try
+            {
+                // resetting the screen
+                IsLoading = true;
+                ErrorMessage = " ";
+                Books.Clear();
+
+
+                string encodedQuery = Uri.EscapeDataString(query.Trim()); // translates string to url code
+                string url = $"https://openlibrary.org/search.json?q={encodedQuery}&limit=20";
+                string json = await App.Http.GetStringAsync(url);
+
+                // translates json text to C# 
+                OpenLibraryResponse? response = JsonSerializer.Deserialize<OpenLibraryResponse>(json);
+
+
+                // displaying the results 
+                if(response?.Docs != null && response?.Docs.Count > 0)
+                {
+                    foreach(BookSearchResult book in response.Docs)
+                    {
+                        Books.Add(book);
+                    }
+                }
+                else
+                {
+                    ErrorMessage = "no books found. try another search";
+                }
+            }
+
+            // safety net and cleanup 
+            catch (Exception ex)
+            {
+                ErrorMessage = $"Could not load books : {ex.Message}";
+            }
+
+            finally 
+            {
+                IsLoading = false;
             }
         }
 
