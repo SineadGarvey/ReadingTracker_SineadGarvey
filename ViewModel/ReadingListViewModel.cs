@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography.X509Certificates;
@@ -9,7 +10,7 @@ using ReadingTracker_SineadGarvey.Models;
 
 namespace ReadingTracker_SineadGarvey.ViewModel
 {
-    public class ReadingListViewModel
+    public class ReadingListViewModel : INotifyPropertyChanged
     {
         private readonly string _filePath = Path.Combine(FileSystem.Current.AppDataDirectory, "readingList.json");
         private const string ShelfNameKey = "ShelfName";
@@ -132,9 +133,9 @@ namespace ReadingTracker_SineadGarvey.ViewModel
         {
             IEnumerable<SavedBook> sorted = sortBy switch
             {
-                "Title: " => Books.OrderBy(b => b.Title),
-                "Author: " => Books.OrderBy(b => b.Author),
-                "Year: " => Books.OrderBy(b => b.Year),
+                "Title" => Books.OrderBy(b => b.Title),
+                "Author" => Books.OrderBy(b => b.Author),
+                "Year" => Books.OrderByDescending(b => b.Year),
                 _ => Books
             };
 

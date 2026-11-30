@@ -63,5 +63,27 @@ public partial class BookDetailPage : ContentPage
         }
     }
 
-	
+	private async void AddToList_Clicked(object sender, EventArgs e)
+	{
+		if (_book == null) return;
+
+		// make sure existing saved books are loading before adding new one
+		if (App.ReadingList.Books.Count == 0)
+			await App.ReadingList.LoadBookAsync();
+
+		var savedBook = SavedBook.FromSearchResult(_book);
+		bool added = await App.ReadingList.AddBookAsync(savedBook);
+
+		if(added)
+		{
+			await DisplayAlertAsync("Added", $"\"{savedBook.Title}\" was added to your reading list.", "OK");
+        }
+
+        else
+        {
+            await DisplayAlertAsync("Already Saved", $"\"{savedBook.Title}\" is already in your reading list.", "OK");
+        }
+
+    }
+
 }

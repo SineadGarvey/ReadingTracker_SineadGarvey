@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ReadingTracker_SineadGarvey.ViewModel"
+             xmlns:models="clr-namespace:ReadingTracker_SineadGarvey.Models"
+             x:Class="ReadingTracker_SineadGarvey.ReadingListPage"
+             x:DataType="vm:ReadingListViewModel"
+             Title="My Reading List">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="12">
+
+        <!-- Row 0: Editable shelf title (saved automatically via Preferences) -->
+        <Entry Grid.Row="0"
+               Text="{Binding ShelfName}"
+               Placeholder="Shelf name"
+               FontSize="20"
+               FontAttributes="Bold" />
+
+        <!-- Row 1: Sort buttons bound to SortCommand -->
+        <HorizontalStackLayout Grid.Row="1"
+                               Spacing="8">
+            <Label Text="Sort:"
+                   VerticalOptions="Center" />
+            <Button Text="Title"
+                    Command="{Binding SortCommand}"
+                    CommandParameter="Title" />
+            <Button Text="Author"
+                    Command="{Binding SortCommand}"
+                    CommandParameter="Author" />
+            <Button Text="Year"
+                    Command="{Binding SortCommand}"
+                    CommandParameter="Year" />
+        </HorizontalStackLayout>
+
+        <!-- Row 2: Saved books list -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Books}"
+                        SelectionMode="Single">
+            <CollectionView.EmptyView>
+                <Label Text="No books saved yet. Search for a book and add it to your list!"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="Gray" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:SavedBook">
+                    <Grid Padding="8"
+                          ColumnDefinitions="60,*"
+                          ColumnSpacing="12">
+                        <Image Grid.Column="0"
+                               Source="{Binding CoverImageUrl}"
+                               HeightRequest="80"
+                               WidthRequest="55"
+                               Aspect="AspectFill" />
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center"
+                                             Spacing="2">
+                            <Label Text="{Binding Title}"
+                                   FontSize="16"
+                                   FontAttributes="Bold" />
+                            <Label Text="{Binding Author}"
+                                   FontSize="14" />
+                            <Label Text="{Binding YearDisplay}"
+                                   FontSize="12"
+                                   TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
+    
+
+

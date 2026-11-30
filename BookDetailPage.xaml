@@ -31,9 +31,20 @@
 
                 <Label Text="{Binding YearDisplay}"
                        FontSize="16"
-                       TextColor="Grey"/> 
+                       TextColor="Grey"/>
+
+                <Label Text="{Binding YearDisplay}"
+                       FontSize="16"
+                       TextColor="Gray" />
+
+                <Button Text="Add to Reading List"
+                        Clicked="AddToList_Clicked"
+                        Margin="0,12,0,0"
+                        HorizontalOptions="Start" />
+
             </VerticalStackLayout>
 
+            
         </Grid>
         
     </ScrollView>

@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
-    x:Class="ReadingTracker_SineadGarvey.AppShell"
+   x:Class="ReadingTracker_SineadGarvey.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:ReadingTracker_SineadGarvey"
     Title="ReadingTracker_SineadGarvey">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title=" Search"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+        <ShellContent
+            Title="My Reading List"
+            ContentTemplate="{DataTemplate local:ReadingListPage}"
+            Route="ReadingListPage" />
+    </TabBar>
 
 </Shell>
