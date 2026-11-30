@@ -11,9 +11,9 @@ namespace ReadingTracker_SineadGarvey.ViewModel
     public class SearchViewModel :INotifyPropertyChanged
     {
         // 1. Holds lists of books shown on screen 
-        private ObservableCollection<BookSearchResult> _books = new();
+        public ObservableCollection<BookSearchResult> _books = new();
 
-        private ObservableCollection<BookSearchResult> Books 
+        public ObservableCollection<BookSearchResult> Books 
             { get { return _books; }
             set
             {
@@ -28,7 +28,7 @@ namespace ReadingTracker_SineadGarvey.ViewModel
 
         // 2. add IsLoading 
         private bool _IsLoading = false;
-        private bool IsLoading
+        public bool IsLoading
         {
             get { return _IsLoading; }
             set
@@ -45,7 +45,7 @@ namespace ReadingTracker_SineadGarvey.ViewModel
         // 3. Add ErrorMessage
 
         private string _ErrorMessage = " ";
-        private string ErrorMessage
+        public string ErrorMessage
         {
             get { return _ErrorMessage; }
             set

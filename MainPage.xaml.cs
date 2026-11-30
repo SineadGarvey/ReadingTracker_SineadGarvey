@@ -1,24 +1,21 @@
-﻿namespace ReadingTracker_SineadGarvey
+﻿using ReadingTracker_SineadGarvey.ViewModel;
+namespace ReadingTracker_SineadGarvey
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-
+        private SearchViewModel _viewModel;
         public MainPage()
         {
             InitializeComponent();
+            _viewModel = new SearchViewModel();
+            BindingContext = _viewModel;
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        // Runs when user clicks search or press enter 
+        private async void SearchButton_Clicked(object send, EventArgs e)
         {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            await _viewModel.SeachBookAsync(SearchEntry.Text ?? " ");
         }
+     
     }
 }
