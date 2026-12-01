@@ -20,6 +20,11 @@
             Title="Stats"
             ContentTemplate="{DataTemplate local:StatsPage}"
             Route="StatsPage" />
+
+        <ShellContent
+            Title="Settings"
+            ContentTemplate="{DataTemplate local:SettingsPage}"
+            Route="SettingsPage" />
     </TabBar>
 
 </Shell>

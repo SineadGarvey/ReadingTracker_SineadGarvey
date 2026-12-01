@@ -23,6 +23,13 @@ namespace ReadingTracker_SineadGarvey.Models
         public string YearDisplay => Year > 0 ? Year.ToString() : "Unknown";
 
         // uses the users custom picked image first: otherwise falls back to the Open library cover
+
+        [JsonIgnore]
+        public double CoverWidth => AppSettings.CoverWidth;
+
+        [JsonIgnore]
+        public double CoverHeight => AppSettings.CoverHeight;
+
         [JsonIgnore]
         public string DisplayCover
         {

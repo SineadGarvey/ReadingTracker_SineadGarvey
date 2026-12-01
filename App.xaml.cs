@@ -9,6 +9,7 @@ namespace ReadingTracker_SineadGarvey
         public App()
         {
             InitializeComponent();
+            AppSettings.ApplyTheme();
             // identifies our app to Open Library(required by API)
             Http.DefaultRequestHeaders.UserAgent.ParseAdd("ReadingTracker/1.0");
          

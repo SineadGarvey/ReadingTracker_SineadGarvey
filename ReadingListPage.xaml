@@ -59,8 +59,8 @@
                           ColumnSpacing="12">
                         <Image Grid.Column="0"
                                Source="{Binding DisplayCover}"
-                               HeightRequest="95"
-                               WidthRequest="60"
+                               HeightRequest="{Binding CoverHeight}"
+                               WidthRequest="{Binding CoverWidth}"
                                Aspect="AspectFill"
                                VerticalOptions="Start" />
 

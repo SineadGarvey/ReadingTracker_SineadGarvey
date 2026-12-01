@@ -78,6 +78,8 @@ namespace ReadingTracker_SineadGarvey.ViewModel
             {
                 System.Diagnostics.Debug.WriteLine($"Error loading reading list :{ex.Message}");
             }
+
+            SortBooks(AppSettings.DefaultSort);
         }
         // save current list back to local json file
         public async Task SaveBookAsync()
@@ -129,7 +131,7 @@ namespace ReadingTracker_SineadGarvey.ViewModel
         }
 
         // sort the collection by Title, Author or Year
-        private void SortBooks(string sortBy)
+        public void SortBooks(string sortBy)
         {
             IEnumerable<SavedBook> sorted = sortBy switch
             {
@@ -148,6 +150,12 @@ namespace ReadingTracker_SineadGarvey.ViewModel
         protected void OnPropertyChanged([CallerMemberName] string?  propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        // Forces the CollectionView to redraw items (used when cover display size changes)
+        public void RefreshBookList()
+        {
+            Books = new ObservableCollection<SavedBook>(Books);
         }
     }
 }

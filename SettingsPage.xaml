@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReadingTracker_SineadGarvey.SettingsPage"
+             Title="Settings">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="16"
+                             MaximumWidthRequest="550">
+
+            <Label Text="App Settings"
+                   FontSize="22"
+                   FontAttributes="Bold" />
+
+            <!-- Setting 1: Light / Dark Appearance -->
+            <Border Padding="16"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light=#D8D0E8, Dark=#333340}"
+                    BackgroundColor="{AppThemeBinding Light=#F3F0FA, Dark=#1E1E24}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Appearance"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <Label Text="Choose Light mode, Dark mode, or match your device."
+                           FontSize="12"
+                           TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+                    <Picker x:Name="ThemePicker"
+                            SelectedIndexChanged="ThemePicker_SelectedIndexChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>System</x:String>
+                                <x:String>Light</x:String>
+                                <x:String>Dark</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Setting 2: Default Library Sort Order -->
+            <Border Padding="16"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light=#D8D0E8, Dark=#333340}"
+                    BackgroundColor="{AppThemeBinding Light=#F3F0FA, Dark=#1E1E24}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Default Library Sort Order"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <Label Text="Sets how your Reading List is sorted when the app opens."
+                           FontSize="12"
+                           TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+                    <Picker x:Name="SortPicker"
+                            SelectedIndexChanged="SortPicker_SelectedIndexChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Title</x:String>
+                                <x:String>Author</x:String>
+                                <x:String>Year</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Setting 3: Cover Display Size -->
+            <Border Padding="16"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light=#D8D0E8, Dark=#333340}"
+                    BackgroundColor="{AppThemeBinding Light=#F3F0FA, Dark=#1E1E24}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Book Cover Size"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <Label Text="Changes the size of cover thumbnails in your Reading List."
+                           FontSize="12"
+                           TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+                    <Picker x:Name="CoverSizePicker"
+                            SelectedIndexChanged="CoverSizePicker_SelectedIndexChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Small</x:String>
+                                <x:String>Medium</x:String>
+                                <x:String>Large</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Reset Settings to Defaults"
+                    Clicked="ResetButton_Clicked"
+                    Margin="0,6,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
