@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReadingTracker_SineadGarvey.BookEditPage"
+             Title="Add Book">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="12"
+                             MaximumWidthRequest="520">
+
+            <!-- Custom cover preview + filePicker button-->
+            <HorizontalStackLayout Spacing="16"
+                                   VerticalOptions="Center">
+                
+                <Image x:Name="CoverPreview"
+                       HeightRequest="110"
+                       WidthRequest="75"
+                       Aspect="AspectFill"
+                       BackgroundColor="#2A2A2A" />
+                
+                <VerticalStackLayout VerticalOptions="Center"
+                                     Spacing="6">
+                    
+                    <!-- Adding custom cover functionality-->
+                    <Button Text="Choose Custom Cover"
+                            Clicked="PickCover_Clicked" />
+                    <Label Text="Optional: pick an image from your device"
+                           FontSize="12"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <Label Text="Title *" FontAttributes="Bold" />
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Enter book title" />
+
+            <Label Text="Author *" FontAttributes="Bold" />
+            <Entry x:Name="AuthorEntry"
+                   Placeholder="Enter author name" />
+
+            <Label Text="Publication Year" FontAttributes="Bold" />
+            <Entry x:Name="YearEntry"
+                   Placeholder="e.g. 1998"
+                   Keyboard="Numeric" />
+
+
+            <!-- Adding in the reading status - want to read/currenty reading or completed-->
+            <Label Text="Reading Status" FontAttributes="Bold" />
+            <Picker x:Name="StatusPicker">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Want to Read</x:String>
+                        <x:String>Currently Reading</x:String>
+                        <x:String>Completed</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            
+            <!-- adding progress of the book for user -->
+
+            <Label Text="Reading Progress (Pages)" FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="10">
+                <Entry Grid.Column="0"
+                       x:Name="CurrentPageEntry"
+                       Placeholder="Current page"
+                       Keyboard="Numeric" />
+                <Entry Grid.Column="1"
+                       x:Name="TotalPagesEntry"
+                       Placeholder="Total pages"
+                       Keyboard="Numeric" />
+            </Grid>
+            
+            <!-- adding Rating functionality for user-->
+            <Label Text="My Rating" FontAttributes="Bold" />
+            <Picker x:Name="RatingPicker">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Not rated</x:String>
+                        <x:String>1 ★</x:String>
+                        <x:String>2 ★★</x:String>
+                        <x:String>3 ★★★</x:String>
+                        <x:String>4 ★★★★</x:String>
+                        <x:String>5 ★★★★★</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            
+            <!-- Review option for the user -->
+
+            <Label Text="Review / Notes" FontAttributes="Bold" />
+            <Editor x:Name="ReviewEditor"
+                    Placeholder="Write your thoughts or review..."
+                    HeightRequest="100" />
+
+            <HorizontalStackLayout Spacing="12"
+                                   Margin="0,10,0,20">
+                
+                <!-- Save button-->
+                <Button Text="Save Book"
+                        Clicked="SaveButton_Clicked" />
+                
+                <!-- Delete functionality-->
+
+                <Button x:Name="DeleteButton"
+                        Text="Delete"
+                        BackgroundColor="#B00020"
+                        TextColor="White"
+                        IsVisible="False"
+                        Clicked="DeleteButton_Clicked" />
+            </HorizontalStackLayout>
+
+
+
+        </VerticalStackLayout>
+    </ScrollView>    
+    
+</ContentPage>

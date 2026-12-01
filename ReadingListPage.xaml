@@ -12,11 +12,18 @@
           RowSpacing="12">
 
         <!-- Row 0: Editable shelf title (saved automatically via Preferences) -->
-        <Entry Grid.Row="0"
-               Text="{Binding ShelfName}"
-               Placeholder="Shelf name"
-               FontSize="20"
-               FontAttributes="Bold" />
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="10">
+            <Entry Grid.Column="0"
+                   Text="{Binding ShelfName}"
+                   Placeholder="Shelf name"
+                   FontSize="20"
+                   FontAttributes="Bold" />
+            <Button Grid.Column="1"
+                    Text="+ Add Book"
+                    Clicked="AddBook_Clicked" />
+        </Grid>
 
         <!-- Row 1: Sort buttons bound to SortCommand -->
         <HorizontalStackLayout Grid.Row="1"
@@ -34,12 +41,12 @@
                     CommandParameter="Year" />
         </HorizontalStackLayout>
 
-        <!-- Row 2: Saved books list -->
-        <CollectionView Grid.Row="2"
+       <CollectionView Grid.Row="2"
                         ItemsSource="{Binding Books}"
-                        SelectionMode="Single">
+                        SelectionMode="Single"
+                        SelectionChanged="SavedBooks_SelectionChanged">
             <CollectionView.EmptyView>
-                <Label Text="No books saved yet. Search for a book and add it to your list!"
+                <Label Text="No books saved yet. Search for a book or tap + Add Book!"
                        HorizontalOptions="Center"
                        VerticalOptions="Center"
                        TextColor="Gray" />
@@ -48,25 +55,44 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:SavedBook">
                     <Grid Padding="8"
-                          ColumnDefinitions="60,*"
+                          ColumnDefinitions="65,*"
                           ColumnSpacing="12">
                         <Image Grid.Column="0"
-                               Source="{Binding CoverImageUrl}"
-                               HeightRequest="80"
-                               WidthRequest="55"
-                               Aspect="AspectFill" />
+                               Source="{Binding DisplayCover}"
+                               HeightRequest="95"
+                               WidthRequest="60"
+                               Aspect="AspectFill"
+                               VerticalOptions="Start" />
 
                         <VerticalStackLayout Grid.Column="1"
                                              VerticalOptions="Center"
-                                             Spacing="2">
+                                             Spacing="3">
                             <Label Text="{Binding Title}"
                                    FontSize="16"
                                    FontAttributes="Bold" />
                             <Label Text="{Binding Author}"
                                    FontSize="14" />
-                            <Label Text="{Binding YearDisplay}"
-                                   FontSize="12"
-                                   TextColor="Gray" />
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="{Binding Status}"
+                                       FontSize="12"
+                                       TextColor="#B388FF"
+                                       FontAttributes="Bold" />
+                                <Label Text="{Binding RatingDisplay}"
+                                       FontSize="12"
+                                       TextColor="#FFD54F"
+                                       IsVisible="{Binding HasRating}" />
+                                <Label Text="{Binding YearDisplay}"
+                                       FontSize="12"
+                                       TextColor="Gray" />
+                            </HorizontalStackLayout>
+
+                            <ProgressBar Progress="{Binding ProgressFraction}"
+                                         IsVisible="{Binding HasProgress}"
+                                         Margin="0,4,0,0" />
+                            <Label Text="{Binding ProgressDisplay}"
+                                   FontSize="11"
+                                   TextColor="Gray"
+                                   IsVisible="{Binding HasProgress}" />
                         </VerticalStackLayout>
                     </Grid>
                 </DataTemplate>
