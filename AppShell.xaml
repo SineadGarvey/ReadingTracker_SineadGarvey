@@ -15,6 +15,11 @@
             Title="My Reading List"
             ContentTemplate="{DataTemplate local:ReadingListPage}"
             Route="ReadingListPage" />
+
+        <ShellContent
+            Title="Stats"
+            ContentTemplate="{DataTemplate local:StatsPage}"
+            Route="StatsPage" />
     </TabBar>
 
 </Shell>

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ReadingTracker_SineadGarvey.ViewModel"
+             x:Class="ReadingTracker_SineadGarvey.StatsPage"
+             x:DataType="vm:StatsViewModel"
+             Title="Stats">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="16"
+                             MaximumWidthRequest="600">
+
+            <!-- Card 1: Annual Reading Challenge -->
+            <Border Padding="16"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light=#D8D0E8, Dark=#333340}"
+                    BackgroundColor="{AppThemeBinding Light=#F3F0FA, Dark=#1E1E24}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding ChallengeHeading}"
+                           FontSize="20"
+                           FontAttributes="Bold" />
+
+                    <Label Text="{Binding GoalStatusText}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#B388FF" />
+
+                    <!-- Animated in StatsPage.xaml.cs when the page appears or goal updates -->
+                    <ProgressBar x:Name="ChallengeProgressBar"
+                                 Progress="0" />
+
+                    <Label Text="{Binding GoalMessage}"
+                           FontSize="13"
+                           TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+
+                    <!-- Editable yearly goal input -->
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="10"
+                          Margin="0,6,0,0">
+                        <Label Grid.Column="0"
+                               Text="Yearly Target:"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold" />
+                        <Entry Grid.Column="1"
+                               x:Name="GoalEntry"
+                               Keyboard="Numeric"
+                               Placeholder="e.g. 12" />
+                        <Button Grid.Column="2"
+                                Text="Save Goal"
+                                Clicked="SaveGoal_Clicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Card 2: Quick Summary Grid (2x2) -->
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="12">
+
+                <Border Grid.Row="0"
+                        Grid.Column="0"
+                        Padding="14"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="{AppThemeBinding Light=#D8D0E8, Dark=#333340}"
+                        BackgroundColor="{AppThemeBinding Light=#F3F0FA, Dark=#1E1E24}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Completed Books"
+                               FontSize="12"
+                               TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+                        <Label Text="{Binding TotalCompleted}"
+                               FontSize="26"
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0"
+                        Grid.Column="1"
+                        Padding="14"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="{AppThemeBinding Light=#D8D0E8, Dark=#333340}"
+                        BackgroundColor="{AppThemeBinding Light=#F3F0FA, Dark=#1E1E24}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Average Rating"
+                               FontSize="12"
+                               TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+                        <Label Text="{Binding AverageRatingDisplay}"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="#FFD54F" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1"
+                        Grid.Column="0"
+                        Padding="14"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="{AppThemeBinding Light=#D8D0E8, Dark=#333340}"
+                        BackgroundColor="{AppThemeBinding Light=#F3F0FA, Dark=#1E1E24}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Pages Logged"
+                               FontSize="12"
+                               TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+                        <Label Text="{Binding TotalPagesRead}"
+                               FontSize="26"
+                               FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1"
+                        Grid.Column="1"
+                        Padding="14"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="{AppThemeBinding Light=#D8D0E8, Dark=#333340}"
+                        BackgroundColor="{AppThemeBinding Light=#F3F0FA, Dark=#1E1E24}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Total Library"
+                               FontSize="12"
+                               TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+                        <Label Text="{Binding TotalBooks}"
+                               FontSize="26"
+                               FontAttributes="Bold" />
+                        <Label Text="{Binding LibraryBreakdownText}"
+                               FontSize="11"
+                               TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Card 3: Books Completed Each Month -->
+            <Border Padding="16"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light=#D8D0E8, Dark=#333340}"
+                    BackgroundColor="{AppThemeBinding Light=#F3F0FA, Dark=#1E1E24}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Completed by Month (This Year)"
+                           FontSize="17"
+                           FontAttributes="Bold" />
+
+                    <Label Text="Mark a book as Completed to see your monthly breakdown."
+                           FontSize="13"
+                           TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}"
+                           IsVisible="{Binding NoMonthlyData}" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding MonthlyBreakdown}"
+                                         IsVisible="{Binding HasMonthlyData}"
+                                         Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:StatRow">
+                                <VerticalStackLayout Spacing="4">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Label}"
+                                               FontAttributes="Bold" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding ValueText}"
+                                               TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+                                    </Grid>
+                                    <ProgressBar Progress="{Binding BarFraction}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Card 4: Most Frequently Read Authors -->
+            <Border Padding="16"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light=#D8D0E8, Dark=#333340}"
+                    BackgroundColor="{AppThemeBinding Light=#F3F0FA, Dark=#1E1E24}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Most Read Authors (Completed)"
+                           FontSize="17"
+                           FontAttributes="Bold" />
+
+                    <Label Text="Complete a book to see your most-read authors."
+                           FontSize="13"
+                           TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}"
+                           IsVisible="{Binding NoAuthorData}" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding TopAuthors}"
+                                         IsVisible="{Binding HasAuthorData}"
+                                         Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:StatRow">
+                                <VerticalStackLayout Spacing="4">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Label}"
+                                               FontAttributes="Bold" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding ValueText}"
+                                               TextColor="{AppThemeBinding Light=#555555, Dark=#AAAAAA}" />
+                                    </Grid>
+                                    <ProgressBar Progress="{Binding BarFraction}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
